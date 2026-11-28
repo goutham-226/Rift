@@ -32,3 +32,13 @@ def test_missing_api_key_raises_validaton_error(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.delenv("OPENAI_API_KEY")
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_if_invalid_budget_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    """
+    Test if an invalid budget is rejected.
+    """
+    monkeypatch.setenv("RIFT_MAX_TOOL_CALLS", "0")
+    monkeypatch.setenv("RIFT_MAX_STEP_ATTEMPTS", "0")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)
