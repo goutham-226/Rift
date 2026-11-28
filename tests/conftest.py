@@ -1,7 +1,7 @@
 #tests/conftest.py
 
 from collections.abc import Iterator
-from Pathlib import Path
+from pathlib import Path
 import pytest
 
 from rift.config import get_settings
@@ -10,7 +10,7 @@ from rift.config import get_settings
 PATH_TO_TESTS = Path(__file__).resolve().parent.parent
 
 @pytest.fixture
-def return_path_to_tests() -> Iterator[Path]:
+def return_path_to_repo() -> Iterator[Path]:
     yield PATH_TO_TESTS / "fixtures" / "sample_api"
 
 
