@@ -23,3 +23,9 @@ def test_run_accepts_task_and_repo(sample_repo: Path) -> None:
     assert result.exit_code == 0
     assert "test_task" in result.output
 
+def test_if_missind_path_is_rejected(tmp_path: Path) -> None:
+    """
+    Test if the run command rejects a missing repository path.
+    """
+    result = runner.invoke(app, ["run", "test_task", "--repo", str(tmp_path / "NonExistent")])
+    assert result.exit_code != 0
