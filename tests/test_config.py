@@ -42,3 +42,12 @@ def test_if_invalid_budget_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("RIFT_MAX_STEP_ATTEMPTS", "0")
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_api_key_is_hidden_when_printed() -> None:
+    """
+    Test if the API key is hidden when the settings are printed.
+    """
+    settings = get_settings()
+    settings_str = str(settings)
+    assert "test_openai_api_key" not in settings_str
