@@ -10,8 +10,8 @@ from rift.config import get_settings
 PATH_TO_TESTS = Path(__file__).resolve().parent.parent
 
 @pytest.fixture
-def return_path_to_repo() -> Iterator[Path]:
-    yield PATH_TO_TESTS / "fixtures" / "sample_api"
+def sample_repo() -> Iterator[Path]:
+    yield PATH_TO_TESTS / "fixtures" / "sample-api"
 
 
 @pytest.fixture(autouse=True)
