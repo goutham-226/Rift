@@ -11,9 +11,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT"></a>
 </p>
 
-Rift is a command line coding agent that takes a task and a target repository, then works on it
-inside an isolated Docker sandbox. The agentic loop is built on LangGraph and is still under
-development; the CLI and configuration are in place.
+Rift is a cloud coding agent that takes a task and a target repository, then works on it inside
+an isolated Docker sandbox. The agentic loop is built on LangGraph and is still under
+development. For now, Rift is driven through a CLI, which is used to test the agentic workflow
+locally before it moves to the cloud.
 
 ## Requirements
 
