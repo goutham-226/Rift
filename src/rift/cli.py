@@ -25,6 +25,7 @@ def main() -> None:
     pass
 
 #code is source formatted.
+@app.command('run')
 def run_cli(
         task: Annotated[str, typer.Argument(help="Task to run")],
         repo: Annotated[Path, 
